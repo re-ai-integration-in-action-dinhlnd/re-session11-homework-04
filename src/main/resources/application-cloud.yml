@@ -1,0 +1,15 @@
+management:
+  tracing:
+    sampling:
+      probability: 0.1 # Example: Trace only 10% of requests in production to save storage & bandwidth
+  otlp:
+    tracing:
+      # In cloud environment, endpoint MUST be provided via Environment Variables
+      endpoint: "${OTLP_TRACING_ENDPOINT}"
+      headers:
+        Authorization: "${OTLP_TRACING_AUTH_HEADER}"
+
+logging:
+  level:
+    io.opentelemetry.exporter.internal.grpc.OkHttpGrpcExporter: INFO
+    io.opentelemetry.exporter.internal.http.HttpExporter: INFO
